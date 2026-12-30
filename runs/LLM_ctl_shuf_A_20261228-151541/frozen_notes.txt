@@ -1,0 +1,5 @@
+- Prioritize capturing opponent’s Circle pieces early—they’re least mobile and often key to survival.  
+- Avoid trading high-mobility pieces (Diamonds) for low-mobility ones unless it forces a positional win.  
+- Don’t let opponent’s pieces linger in central or connected areas—always pressure and cut escape routes.  
+- Balance capturing with path disruption: sometimes no capture is necessary if it removes key edges or isolates pieces.  
+- Don’t overuse or delay high-mobility pieces; use them to control key zones and set up multiple capture threats.

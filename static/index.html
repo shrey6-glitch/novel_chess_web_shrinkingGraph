@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Game Study</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, serif; background: #2b2b2b; color: #eee; }
+
+/* ── Pre-game screens ─────────────────────────────────────────────────────── */
+.page-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #2b2b2b;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.page-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  color: #ddd;
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
+.page-content .doc-header {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 1.2em;
+}
+
+.page-content .doc-title {
+  font-size: 1.25rem;
+  color: #eee;
+  text-align: center;
+  margin-bottom: 1.2em;
+  font-weight: bold;
+}
+
+.page-content .doc-subtitle {
+  font-size: 0.95rem;
+  margin-bottom: 0.4em;
+}
+
+.page-content h2 {
+  color: #f5c842;
+  font-size: 0.98rem;
+  margin: 1.6em 0 0.4em;
+  font-weight: bold;
+}
+
+.page-content p {
+  margin-bottom: 0.8em;
+}
+
+.page-content ul {
+  margin: 0.4em 0 0.8em 1.6em;
+}
+
+.page-content ul li {
+  margin-bottom: 0.3em;
+}
+
+.page-content .consent-note {
+  border-top: 1px solid #555;
+  margin-top: 2em;
+  padding-top: 1.5em;
+}
+
+#strategy-input {
+  width: 100%;
+  background: #3a3a3a;
+  border: 1px solid #666;
+  color: #ddd;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-family: Georgia, serif;
+  border-radius: 4px;
+  resize: vertical;
+  margin: 1em 0 0;
+}
+
+.debrief-form { display: flex; flex-direction: column; gap: 1em; margin-top: 1em; }
+.debrief-form label { font-size: 0.95rem; color: #ccc; margin-bottom: -0.5em; }
+.debrief-form select,
+.debrief-form input[type="text"],
+.debrief-form textarea {
+  width: 100%;
+  background: #3a3a3a;
+  border: 1px solid #666;
+  color: #ddd;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: Georgia, serif;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.debrief-form select { cursor: pointer; }
+.debrief-form textarea { resize: vertical; }
+
+.action-btn {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 2em auto 0;
+  background: #f5c842;
+  color: #222;
+  border: none;
+  padding: 14px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+}
+.action-btn:hover { background: #ffd960; }
+
+/* ── Game layout ──────────────────────────────────────────────────────────── */
+#container {
+  display: flex;
+  gap: 20px;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 16px;
+  align-items: flex-start;
+}
+
+#canvas-wrap { flex: 0 0 auto; }
+
+#board {
+  display: block;
+  width: 660px;
+  height: 660px;
+  border: 2px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#sidebar { flex: 1; min-width: 230px; }
+
+button {
+  background: #f5c842; color: #222; border: none;
+  padding: 8px 18px; font-size: 1rem; cursor: pointer;
+  border-radius: 4px; width: 100%; margin-bottom: 12px;
+  font-family: Georgia, serif;
+}
+button:hover { background: #ffd960; }
+button:disabled { background: #888; cursor: default; }
+
+#status {
+  font-size: 1rem; margin-bottom: 12px;
+  min-height: 1.4em; color: #ccc;
+}
+
+#rules {
+  background: #3a3a3a; border-radius: 4px;
+  padding: 10px; font-size: 0.82rem;
+  line-height: 1.7; margin-bottom: 14px;
+}
+.rule-line { color: #ddd; }
+.rule-line:first-child { color: #f5c842; font-weight: bold; }
+
+#history-panel h3 { font-size: 0.9rem; color: #aaa; margin-bottom: 8px; }
+
+.hist-entry {
+  background: #3a3a3a; border-radius: 4px;
+  padding: 6px 8px; margin-bottom: 6px;
+  font-size: 0.78rem; cursor: pointer;
+}
+.hist-entry:hover { background: #4a4a4a; }
+.hist-outcome { color: #f5c842; }
+
+/* ── Finished screen ──────────────────────────────────────────────────────── */
+#finished-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #1a1a1a;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #eee;
+  z-index: 100;
+}
+
+@media (max-width: 920px) {
+  #container { flex-direction: column; align-items: stretch; }
+  #board { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Informed Consent ──────────────────────────────────────────────────── -->
+<div id="consent-screen" class="page-screen">
+  <div class="page-content">
+    <p class="doc-header">Dept. of Psychology &nbsp;·&nbsp; Center for Cognitive Science &nbsp;·&nbsp; Rutgers University-New Brunswick</p>
+    <p class="doc-title">CONSENT TO TAKE PART IN A RESEARCH STUDY</p>
+    <p class="doc-subtitle"><strong>Title of Study:</strong> Objective Metrics for AI Assurance</p>
+    <p class="doc-subtitle"><strong>Principal Investigator:</strong> Jacob Feldman, Ph.D.</p>
+
+    <h2>STUDY SUMMARY</h2>
+    <p>This consent form is part of an informed consent process for a research study and it will provide information that will help you decide whether you want to take part in this study. It is your choice to take part or not.</p>
+    <p>The purpose of the research is to understand how people solve problems. If you take part in the research, you will be asked to play a series of games involving shapes. Your goal is to learn to play the games. A typical study session involves several games and takes about one half-hour.</p>
+    <p>The only burden of taking part in the study is the time and effort you spend doing it. Benefits of participating in the study include the compensation that has been arranged, and the possibility of having an interesting experience and contributing to basic science.</p>
+    <p>An alternative to taking part in the research study: If you have arranged to receive class credit for participating in the study, but do not want to participate in it, you can arrange an alternative method of receiving credit without participating. If you arranged any other compensation, you may simply choose not to participate.</p>
+    <p>The information in this consent form will provide more details about the research study and what will be asked of you if you choose to take part in it. If you have any questions now or during the study, if you choose to take part, you should feel free to ask them and should expect to be given answers you completely understand. After your questions have been answered and you wish to take part in the research study, you will be asked to sign this consent form. You are not giving up any of your legal rights by agreeing to take part in this research or by signing this consent form.</p>
+
+    <h2>Who is conducting this study?</h2>
+    <p>Dr. Jacob Feldman, Ph.D. is the Principal Investigator of this research study. A Principal Investigator has the overall responsibility for the conduct of the research. However, there are often other individuals who are part of the research team. Dr. Feldman may be reached at 848-445-1621 or jacob@ruccs.rutgers.edu.</p>
+    <p>The Principal Investigator or another member of the study team will also be asked to sign this informed consent. You will be given a copy of the signed consent form to keep.</p>
+
+    <h2>Why is this study being done?</h2>
+    <p>The purpose of the study is to understand how people learn to solve categorization problems. The research team is also interested in how artificial intelligence learns to solve the same problems, and in comparing and contrasting people&#8217;s solutions vs computers&#8217;. The overall goal is to understand both human and machine intelligence better.</p>
+
+    <h2>Who may take part in this study and who may not?</h2>
+    <p>Any adult who can read English well enough to understand the study instructions can participate in the study.</p>
+
+    <h2>Why have I been asked to take part in this study?</h2>
+    <p>To better understand human behavior, we seek a wide range of ordinary people as study participants.</p>
+
+    <h2>How long will the study take and how many subjects will take part?</h2>
+    <p>Each condition in this study will involve about 100 subjects, each of whom will participate for about a half hour. There are about nine conditions planned, for a total of about 900 subjects in total. The project is expected to go on for several years.</p>
+
+    <h2>What will I be asked to do if I take part in this study?</h2>
+    <p>If you choose to participate in the study, you will be asked to play a series of games. In each game, you will be asked to move the game shapes around the game board. At first you won&#8217;t know how to play, but you will gradually figure it out. We keep track of what moves you make, and will use this information to understand human learning.</p>
+
+    <h2>What are the risks of harm or discomforts I might experience if I take part in this study?</h2>
+    <p>There are no known risks for participating in this study. If you do not want to continue, you may discontinue the experiment at any time.</p>
+
+    <h2>Are there any benefits to me if I choose to take part in this study?</h2>
+    <p>Benefits of participating in the study include the compensation that has been arranged, and the possibility of having an interesting experience and contributing to basic science.</p>
+
+    <h2>What are my alternatives if I do not want to take part in this study?</h2>
+    <p>If you arranged to receive class credit for participating in the study, but no longer want to participate in it, you can arrange an alternative method of receiving credit without participating. If you arranged any other compensation, you may simply choose not to participate.</p>
+
+    <h2>How will I know if new information is learned that may affect whether I am willing to stay in the study?</h2>
+    <p>During the study, you will be updated about any new information that may affect whether you are willing to continue taking part in the study. If new information is learned that may affect you after the study or your follow-up is completed, you will be contacted.</p>
+
+    <h2>Will there be any cost to me to take part in this study?</h2>
+    <p>There will not be any cost to you to participate in this study.</p>
+
+    <h2>Will I be paid to take part in this study?</h2>
+    <p>If you arranged to receive class credit for your participation, credit will be given through the SONA system or other class mechanism. If you arranged to receive compensation, you will be paid the amount arranged at the completion of the study.</p>
+
+    <h2>How will information about me be kept private or confidential?</h2>
+    <p>All efforts will be made to keep your personal information in your research record confidential, but total confidentiality cannot be guaranteed. When analyzing data from this study, names of study participants will be omitted, and ages and genders of study participants will only be aggregated for demographic purposes. Study data is saved separated from the names and identifying information of study participants, which are kept confidential.</p>
+    <p>The research team may use or share your information collected or created for this study with the following people and institutions:</p>
+    <ul>
+      <li>The Rutgers University Institutional Review Board and Compliance Boards</li>
+      <li>The Office for Human Research Protections in the U.S. Dept. of Health and Human Services</li>
+      <li>The US Department of Defense, who has provided funds for this research</li>
+    </ul>
+
+    <h2>What will happen to my data after the study is over?</h2>
+    <p>Data will only be kept in de-identified form, with names and identifying information kept confidential.</p>
+
+    <h2>What will happen if I do not wish to take part in the study or if I later decide not to stay in the study?</h2>
+    <p>It is your choice whether to take part in the research. You may choose to take part, not to take part, or you may change your mind and withdraw from the study at any time. If you do not want to enter the study or decide to stop taking part, your relationship with the study staff will not change, and you may do so without penalty and without loss of benefits to which you are otherwise entitled.</p>
+    <p>If you choose not to complete the study for any reason, we will discard your data.</p>
+
+    <h2>Who can I contact if I have questions?</h2>
+    <p>If you have questions, concerns, or complaints about the research, you can contact the Principal Investigator: Jacob Feldman, Ph.D. at 848-445-1621 or jacob@ruccs.rutgers.edu.</p>
+    <p>If you have questions, concerns, problems, or information about the research, or would like to know your rights as a research subject, you can contact the Rutgers IRB or the Rutgers Human Subjects Protection Program via phone at (973) 972-3608 or (732) 235-2866 or (732) 235-9806, or via email at irboffice@research.rutgers.edu, or you can write to 335 George Street, Liberty Plaza Suite 3200, New Brunswick, NJ 08901.</p>
+
+    <div class="consent-note">
+      <h2>AGREEMENT TO PARTICIPATE</h2>
+      <p>I have read this entire consent form, or it has been read to me, and I believe that I understand what has been discussed. All of my questions about this form and this study have been answered.</p>
+      <button id="btn-consent" class="action-btn">Click to consent to participate in the study.</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Instructions ──────────────────────────────────────────────────────── -->
+<div id="instructions-screen" class="page-screen" style="display:none">
+  <div class="page-content">
+    <p class="doc-title">Instructions</p>
+    <p>In this experiment, you will be asked to play a new kind of board game. The rules are explained on the next page. The rules will be unfamiliar at first, but your job is to learn to play the game as well as possible.</p>
+    <p>In the game, your job is to &#8220;take&#8221; as many of your opponent&#8217;s pieces as possible. You win if your opponent has no pieces left.</p>
+    <p>Your pieces are gold, and your opponent&#8217;s are blue. You go first.</p>
+    <p>There are several kinds of pieces, which can move in different ways. The exact rules will be explained on the next page. To help you learn the rules, if you click on a piece, the computer will show you where it can move.</p>
+    <p>At the end of each game (win or lose), click &#8220;New game&#8221;. The session will be over when you have finished 10 games. Try to win as many as possible. Have fun!</p>
+    <p><strong>Note:</strong> After each move you make, and after each move your opponent makes, one connection between nodes on the board will disappear (shown briefly in orange before vanishing). The board will never become completely disconnected, but the available paths will shrink over time, making long-term planning more challenging.</p>
+    <button id="btn-continue" class="action-btn">Continue</button>
+  </div>
+</div>
+
+<!-- ── Game ──────────────────────────────────────────────────────────────── -->
+<div id="container" style="display:none">
+  <div id="canvas-wrap">
+    <canvas id="board" width="660" height="660"></canvas>
+  </div>
+  <div id="sidebar">
+    <div id="participant-id" style="font-size:0.75rem;color:#888;margin-bottom:4px;letter-spacing:0.05em"></div>
+    <div id="game-counter" style="font-size:0.75rem;color:#888;margin-bottom:10px"></div>
+    <button id="btn-new" style="display:none">New Game</button>
+    <button id="btn-newrules" style="display:none;background:#a87040;color:#fff">New Rules</button>
+    <div id="status">Press New Game to start.</div>
+    <div id="rules"></div>
+    <div id="history-panel">
+      <h3>Recent games</h3>
+      <div id="history-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="strategy-screen" class="page-screen" style="display:none">
+  <div class="page-content" style="max-width:600px">
+    <p class="doc-title">One more question</p>
+    <p>What strategies did you use to try to win?</p>
+    <textarea id="strategy-input" rows="7" placeholder="Type your answer here..."></textarea>
+    <button id="btn-strategy" class="action-btn">Submit</button>
+  </div>
+</div>
+
+<div id="debrief-screen" class="page-screen" style="display:none">
+  <div class="page-content" style="max-width:600px">
+    <p class="doc-title">A few quick questions</p>
+    <div class="debrief-form">
+      <label>How old are you?</label>
+      <select id="debrief-age"><option value="">-- select --</option></select>
+
+      <label>What is your gender?</label>
+      <input type="text" id="debrief-gender" placeholder="Type your answer here...">
+
+      <label>What is your highest level of education?</label>
+      <select id="debrief-education">
+        <option value="">-- select --</option>
+        <option value="none">None</option>
+        <option value="high-school">High school</option>
+        <option value="bachelors">Bachelor's degree</option>
+        <option value="higher">Higher degree</option>
+      </select>
+
+      <label>What board games or video games do you play often?</label>
+      <textarea id="debrief-games" rows="3" placeholder="Type your answer here..."></textarea>
+
+      <button id="btn-debrief" class="action-btn">Submit</button>
+    </div>
+  </div>
+</div>
+
+<div id="finished-screen">Thank you for playing.</div>
+
+<script>
+// ── Canvas setup ───────────────────────────────────────────────────────────────
+const canvas = document.getElementById('board');
+const ctx    = canvas.getContext('2d');
+const CW = 660, CH = 660;
+const MARGIN = 42;
+const DW = CW - 2 * MARGIN;
+const DH = CH - 2 * MARGIN;
+const NODE_R = 19;
+
+// Scale canvas for Retina / HiDPI displays so lines render crisp
+(function() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = CW * dpr;
+  canvas.height = CH * dpr;
+  canvas.style.width  = CW + 'px';
+  canvas.style.height = CH + 'px';
+  ctx.scale(dpr, dpr);
+})();
+
+const TYPE_SYMBOLS    = ['●', '◆', '▲', '■'];
+const SHOW_STEP_COUNTS = false; // set true to show BFS step numbers on highlighted nodes
+
+// ── Game state ─────────────────────────────────────────────────────────────────
+let graph          = null;
+let nodePx         = {};
+let board          = {};
+let gameId         = null;
+let graphFixed     = false;
+let selected       = null;
+let selectedIsOwn  = false;
+let hiLegal        = [];
+let animNodes      = {};
+let gameOver       = false;
+let busy           = false;
+let gamesStarted   = 0;   // client-side count; used as fallback if server omits game_number
+let gameNumber     = 0;
+let maxGames       = 10;
+let finished       = false;
+let pieceTypes     = {};
+let moveRanges     = {};
+let hiLegalSteps   = {}; // dest node → step count for walk-piece highlights
+let flashEdges     = []; // edges briefly highlighted in orange before removal
+
+// ── Pre-game screen flow ───────────────────────────────────────────────────────
+document.getElementById('btn-consent').addEventListener('click', () => {
+  document.getElementById('consent-screen').style.display = 'none';
+  document.getElementById('instructions-screen').style.display = 'block';
+});
+
+document.getElementById('btn-strategy').addEventListener('click', async () => {
+  const text = document.getElementById('strategy-input').value;
+  try {
+    await fetch('api/strategy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ strategy: text }),
+    });
+  } catch(e) {}
+  document.getElementById('strategy-screen').style.display = 'none';
+  document.getElementById('debrief-screen').style.display = 'block';
+});
+
+// Populate age dropdown 18–85
+(function() {
+  const sel = document.getElementById('debrief-age');
+  for (let a = 18; a <= 85; a++) {
+    const opt = document.createElement('option');
+    opt.value = a; opt.textContent = a;
+    sel.appendChild(opt);
+  }
+})();
+
+document.getElementById('btn-debrief').addEventListener('click', async () => {
+  const age       = document.getElementById('debrief-age').value;
+  const gender    = document.getElementById('debrief-gender').value;
+  const education = document.getElementById('debrief-education').value;
+  const games     = document.getElementById('debrief-games').value;
+  try {
+    await fetch('api/debrief', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ age, gender, education, games }),
+    });
+  } catch(e) {}
+  document.getElementById('debrief-screen').style.display = 'none';
+  document.getElementById('finished-screen').style.display = 'flex';
+});
+
+document.getElementById('btn-continue').addEventListener('click', () => {
+  document.getElementById('instructions-screen').style.display = 'none';
+  document.getElementById('container').style.display = 'flex';
+  drawBoard();
+  loadHistory();
+});
+
+// ── Coordinate mapping ─────────────────────────────────────────────────────────
+function buildNodePx() {
+  nodePx = {};
+  for (const [id, [x, y]] of Object.entries(graph.pos))
+    nodePx[id] = [Math.round(MARGIN + x * DW), Math.round(MARGIN + y * DH)];
+}
+
+// ── Drawing ────────────────────────────────────────────────────────────────────
+function drawBoard() {
+  ctx.clearRect(0, 0, CW, CH);
+  ctx.fillStyle = '#1a1a1a';
+  ctx.fillRect(0, 0, CW, CH);
+
+  if (!graph) {
+    ctx.fillStyle = '#555';
+    ctx.font = '18px Georgia';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Click "New Game" to begin', CW / 2, CH / 2);
+    return;
+  }
+
+  // Edges
+  const flashSet = new Set(flashEdges.map(([a, b]) => a < b ? `${a}-${b}` : `${b}-${a}`));
+  const drawn = new Set();
+  for (const [id, nbs] of Object.entries(graph.adj)) {
+    const [x1, y1] = nodePx[id];
+    for (const nb of nbs) {
+      const ek = id < nb ? `${id}-${nb}` : `${nb}-${id}`;
+      if (drawn.has(ek)) continue;
+      drawn.add(ek);
+      if (flashSet.has(ek)) {
+        ctx.strokeStyle = '#ff6600'; ctx.lineWidth = 3;
+      } else {
+        ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 1.5;
+      }
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(...nodePx[nb]);
+      ctx.stroke();
+    }
+  }
+  ctx.lineWidth = 1.5;
+
+  // Nodes
+  for (const [id, [px, py]] of Object.entries(nodePx)) {
+    const piece   = board[id];
+    const isSel   = id === selected;
+    const isLegal = hiLegal.includes(id);
+    const anim    = animNodes[id];
+
+    ctx.beginPath();
+    ctx.arc(px, py, NODE_R, 0, 2 * Math.PI);
+    if (anim) {
+      ctx.fillStyle = anim;
+    } else if (piece) {
+      ctx.fillStyle = piece[0] === 'white' ? '#c8960a' : '#2a509a';
+    } else if (isLegal) {
+      ctx.fillStyle = selectedIsOwn ? '#1a3a1a' : '#0d2a33';
+    } else {
+      ctx.fillStyle = '#333';
+    }
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(px, py, NODE_R, 0, 2 * Math.PI);
+    if (isSel) {
+      ctx.strokeStyle = selectedIsOwn ? '#00ee00' : '#00ccdd'; ctx.lineWidth = 3;
+    } else if (isLegal && board[id]) {
+      ctx.strokeStyle = selectedIsOwn ? '#ee2222' : '#ff8800'; ctx.lineWidth = 2.5;
+    } else if (isLegal) {
+      ctx.strokeStyle = selectedIsOwn ? '#00bb00' : '#00aacc'; ctx.lineWidth = 2;
+    } else {
+      ctx.strokeStyle = '#666'; ctx.lineWidth = 1;
+    }
+    ctx.stroke();
+
+    if (piece) {
+      ctx.font = 'bold 44px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = piece[0] === 'white' ? '#fff8d0' : '#c8dcff';
+      ctx.fillText(TYPE_SYMBOLS[piece[1]], px, py);
+    }
+
+    // Step-count badge for walk-piece highlights
+    if (SHOW_STEP_COUNTS && isLegal && hiLegalSteps[id] != null) {
+      const n = hiLegalSteps[id];
+      if (piece) {
+        // Node occupied: small badge in top-right corner
+        const bx = px + NODE_R * 0.62, by = py - NODE_R * 0.62;
+        ctx.beginPath();
+        ctx.arc(bx, by, 8, 0, 2 * Math.PI);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillStyle = '#111';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(n), bx, by);
+      } else {
+        // Empty node: number in center
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(n), px, py);
+      }
+    }
+  }
+}
+
+// ── Click handling ─────────────────────────────────────────────────────────────
+function nearestNode(mx, my) {
+  let best = null, bestD = Infinity;
+  for (const [id, [px, py]] of Object.entries(nodePx)) {
+    const d = Math.hypot(mx - px, my - py);
+    if (d < NODE_R * 1.6 && d < bestD) { best = id; bestD = d; }
+  }
+  return best;
+}
+
+function findClearPath(start, target, player, maxSteps) {
+  const prev = {[start]: null};
+  const steps = {[start]: 0};
+  const queue = [start];
+  while (queue.length) {
+    const node = queue.shift();
+    if (steps[node] >= maxSteps) continue;
+    for (const nb of (graph.adj[node] || [])) {
+      if (nb in prev) continue;
+      const piece = board[nb];
+      if (piece && piece[0] === player) continue; // own piece blocks entirely
+      steps[nb] = steps[node] + 1;
+      prev[nb] = node;
+      if (nb === target) {
+        const path = [];
+        let cur = target;
+        while (cur !== null) { path.push(cur); cur = prev[cur]; }
+        return path.reverse();
+      }
+      if (!piece) queue.push(nb); // only continue through empty nodes
+    }
+  }
+  return null;
+}
+
+function computeSteps(node, player) {
+  const cell = board[node];
+  if (!cell || pieceTypes[String(cell[1])] !== 'walk') return {};
+  const M = moveRanges[String(cell[1])];
+  const result = {};
+  for (const dest of hiLegal) {
+    const path = findClearPath(node, dest, player, M);
+    if (path) result[dest] = path.length - 1;
+  }
+  return result;
+}
+
+async function touchAndFetch(node, player) {
+  fetch('api/touch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ game_id: gameId, key: node }),
+  });
+  const r = await fetch(`api/legal_moves?game_id=${gameId}&key=${encodeURIComponent(node)}&player=${player}`);
+  const moves = (await r.json()).moves;
+
+  // Log BFS clear path to every legal destination
+  const cell = board[node];
+  if (cell && pieceTypes[String(cell[1])] === 'walk') {
+    const M = moveRanges[String(cell[1])];
+    const sym = TYPE_SYMBOLS[cell[1]];
+    console.group(`${sym} at node ${node} (walk-${M}, ${player}): ${moves.length} legal moves`);
+    for (const dest of moves) {
+      const path = findClearPath(node, dest, player, M);
+      if (path) {
+        console.log(`→ ${dest}: ${path.join('→')} (${path.length - 1} steps)`);
+      } else {
+        console.warn(`→ ${dest}: ⚠ NO CLEAR BFS PATH (possible bug)`);
+      }
+    }
+    console.groupEnd();
+  }
+
+  return moves;
+}
+
+canvas.addEventListener('click', async (e) => {
+  if (!gameId || gameOver || busy || finished) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx   = (e.clientX - rect.left)  * (CW / rect.width);
+  const my   = (e.clientY - rect.top)   * (CH / rect.height);
+  const node = nearestNode(mx, my);
+
+  if (!node) { selected = null; hiLegal = []; hiLegalSteps = {}; drawBoard(); return; }
+
+  if (selected && selectedIsOwn && hiLegal.includes(node)) {
+    await doMove(selected, node);
+    return;
+  }
+
+  if (board[node] && board[node][0] === 'white') {
+    selected = node; selectedIsOwn = true; hiLegal = []; hiLegalSteps = {}; drawBoard();
+    hiLegal = await touchAndFetch(node, 'white');
+    hiLegalSteps = computeSteps(node, 'white');
+    drawBoard();
+    return;
+  }
+
+  if (board[node] && board[node][0] === 'black') {
+    selected = node; selectedIsOwn = false; hiLegal = []; hiLegalSteps = {}; drawBoard();
+    hiLegal = await touchAndFetch(node, 'black');
+    hiLegalSteps = computeSteps(node, 'black');
+    drawBoard();
+    return;
+  }
+
+  selected = null; hiLegal = []; hiLegalSteps = {}; drawBoard();
+});
+
+// ── API calls ──────────────────────────────────────────────────────────────────
+async function doMove(fromKey, toKey) {
+  busy = true; selected = null; hiLegal = []; drawBoard();
+
+  const resp = await fetch('api/move', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ game_id: gameId, from_key: fromKey, to_key: toKey }),
+  });
+  const data = await resp.json();
+  if (!resp.ok) {
+    console.error('Move error:', data);
+    document.getElementById('status').textContent = 'Server error — please start a new game.';
+    busy = false;
+    return;
+  }
+  board = data.board;
+
+  // Flash gold's removed edge before computer moves
+  if (data.removed_edges && data.removed_edges[0]) {
+    flashEdges = [data.removed_edges[0]];
+    drawBoard();
+    await sleep(700);
+    flashEdges = [];
+    if (data.adj_mid) graph.adj = data.adj_mid;
+  }
+
+  if (data.computer_move) {
+    const cm = data.computer_move;
+    animNodes = { [cm.from_key]: '#cc5500', [cm.to_key]: '#ee2200' };
+    drawBoard();
+    await sleep(1400);
+    animNodes = {};
+  }
+
+  // Flash blue's removed edge after computer moves
+  if (data.removed_edges && data.removed_edges[1]) {
+    flashEdges = [data.removed_edges[1]];
+    drawBoard();
+    await sleep(700);
+    flashEdges = [];
+  }
+  if (data.adj) graph.adj = data.adj;
+
+  drawBoard();
+  updateStatus(data);
+  if (data.game_over) {
+    gameOver = true;
+    console.log('game over — session_complete:', data.session_complete,
+      '| gameNumber:', gameNumber, '| maxGames:', maxGames,
+      '| gamesStarted:', gamesStarted);
+    if (data.session_complete || gameNumber >= maxGames) {
+      await sleep(3000);
+      document.getElementById('strategy-screen').style.display = 'block';
+      finished = true;
+    }
+  }
+  busy = false;
+}
+
+function _setButtons(disabled) {
+  document.getElementById('btn-new').disabled = disabled;
+  const br = document.getElementById('btn-newrules');
+  if (br && br.style.display !== 'none') br.disabled = disabled;
+}
+
+async function newGame(fromGameId = null, randomRules = false) {
+  if (finished) return;
+  if (gamesStarted >= maxGames) {
+    document.getElementById('strategy-screen').style.display = 'block';
+    finished = true;
+    return;
+  }
+  busy = true;
+  _setButtons(true);
+  document.getElementById('status').textContent = 'Generating…';
+
+  const body = {};
+  if (fromGameId)  body.from_game_id = fromGameId;
+  if (randomRules) body.random_rules  = true;
+  const resp = await fetch('api/new_game', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await resp.json();
+
+  gamesStarted++;
+  gameId        = data.game_id;
+  graphFixed    = data.graph_fixed ?? false;
+  gameNumber    = data.game_number ?? gamesStarted;
+  maxGames      = data.max_games   ?? maxGames;
+  document.getElementById('game-counter').textContent =
+    `Game ${gameNumber} / ${maxGames}`;
+  board         = data.board;
+  pieceTypes    = data.piece_types;
+  moveRanges    = data.move_ranges;
+  graph         = data.params.graph;
+  gameOver      = false;
+  selected      = null;
+  selectedIsOwn = false;
+  hiLegal       = [];
+  animNodes     = {};
+  buildNodePx();
+  drawBoard();
+  updateRules(data.rules_lines);
+  document.getElementById('status').textContent =
+    `Gold: ${data.white_count}  ·  Blue: ${data.black_count}`;
+  _setButtons(false);
+  busy = false;
+  loadHistory();
+}
+
+async function loadHistory() {
+  const prolificId = new URLSearchParams(window.location.search).get('PROLIFIC_PID') || '';
+  const histUrl = prolificId
+    ? `api/history?prolific_id=${encodeURIComponent(prolificId)}`
+    : 'api/history';
+  const resp = await fetch(histUrl);
+  const data = await resp.json();
+  document.getElementById('btn-new').style.display = 'block';
+  document.getElementById('btn-newrules').style.display =
+    data.gui_mode === 'open' ? 'block' : 'none';
+  if (data.participant_id) {
+    document.getElementById('participant-id').textContent =
+      `Participant ID: ${data.participant_id}`;
+  }
+  const list = document.getElementById('history-list');
+  if (!data.games.length) {
+    list.innerHTML = '<div style="color:#666;font-size:.8rem">No games yet.</div>';
+    return;
+  }
+  list.innerHTML = data.games.map(g => {
+    const d  = new Date(g.created_at * 1000);
+    const ts = `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+    const oc = g.outcome === 'gold_wins' ? '🏆 Win'
+             : g.outcome === 'blue_wins' ? '💀 Loss' : g.outcome || '–';
+    return `<div class="hist-entry" data-gid="${g.game_id}">
+      <span class="hist-outcome">${oc}</span>  ${ts}
+      <div style="color:#888;font-size:.73rem">${esc(g.rules_lines[0])}</div>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.hist-entry').forEach(el =>
+    el.addEventListener('click', () => replayGame(el.dataset.gid)));
+}
+
+async function replayGame(gid) {
+  busy = true;
+  const resp = await fetch('api/load_game', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ game_id: gid }),
+  });
+  const data = await resp.json();
+  gameId        = data.game_id;
+  board         = data.board;
+  graph         = data.params.graph;
+  gameOver      = false;
+  selected      = null;
+  selectedIsOwn = false;
+  hiLegal       = [];
+  animNodes     = {};
+  buildNodePx();
+  drawBoard();
+  updateRules(data.rules_lines);
+  document.getElementById('status').textContent =
+    `Replaying — Gold: ${data.white_count}  ·  Blue: ${data.black_count}`;
+  busy = false;
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────────
+function updateStatus(data) {
+  let msg = `Gold: ${data.white_count}  ·  Blue: ${data.black_count}`;
+  if (data.game_over) {
+    msg = data.winner === 'white' ? '🏆 You win!' : '💀 Blue wins.';
+  } else {
+    if (data.human_move?.captured)    msg += '  ·  You captured!';
+    if (data.computer_move?.captured) msg += '  ·  Blue captured!';
+  }
+  document.getElementById('status').textContent = msg;
+}
+
+function updateRules(lines) {
+  document.getElementById('rules').innerHTML =
+    lines.map(l => `<div class="rule-line">${esc(l)}</div>`).join('');
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+document.getElementById('btn-new').addEventListener('click', () => newGame(graphFixed ? null : gameId));
+document.getElementById('btn-newrules').addEventListener('click', () => newGame(null, true));
+</script>
+</body>
+</html>

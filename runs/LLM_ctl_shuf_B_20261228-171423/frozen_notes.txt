@@ -1,0 +1,5 @@
+- Prioritize capturing opponent pieces early, especially when they’re isolated or vulnerable to follow-up attacks.  
+- Use Triangle pieces for long-range disruption or escape routes—reserve them for impactful plays, not just capture attempts.  
+- Always verify safety after a capture—opponent pieces can retaliate quickly with coordinated moves.  
+- Avoid non-capturing moves unless they reposition for a strategic advantage; every move should have a purpose.  
+- Diversify piece positioning to prevent mass encirclement; spread out to reduce vulnerability to coordinated counterattacks.

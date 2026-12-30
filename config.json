@@ -1,0 +1,19 @@
+{
+  "piece_types": {
+    "0": "walk",
+    "1": "walk",
+    "2": "hop"
+  },
+  "move_ranges": {
+    "0": 1,
+    "1": 5,
+    "2": 4
+  },
+  "n_pieces": 6,
+  "n_nodes": 38,
+  "randomize_graph": false,
+  "randomize_board": true,
+  "gui_mode": "closed",
+  "max_games": 10,
+  "shrink_graph": true
+}

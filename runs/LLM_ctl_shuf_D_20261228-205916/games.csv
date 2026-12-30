@@ -1,0 +1,11 @@
+game,game_id,outcome,moves,illegal_attempts,fallback_moves,gold_left,blue_left,margin,phase,notes_len
+1,ec0690c9-cbda-4f31-82df-345cb692c8f0,max_moves_reached,25,3,0,1,1,0,test,670
+2,4d5ea539-fbee-4c42-a906-deb4693c8704,gold_wins,9,0,0,1,0,1,test,670
+3,1daedb4f-162b-48b2-992e-e9288fd2bda8,blue_wins,16,3,0,0,2,-2,test,670
+4,91d9442b-1049-49a6-a8a7-ceec2f3793a4,blue_wins,7,8,2,0,3,-3,test,670
+5,e08d7353-6b94-48b6-b1c0-5ff0867822a3,max_moves_reached,25,2,0,1,1,0,test,670
+6,a1415ec1-be1b-4eea-a1b4-c44908c875f6,blue_wins,24,0,0,0,2,-2,test,670
+7,64e9dab4-40c5-48a9-b027-3f7eb8495b92,max_moves_reached,25,4,0,4,1,3,test,670
+8,8fbe7404-2e76-4814-a11a-d59713b867c0,blue_wins,6,1,0,0,2,-2,test,670
+9,60833843-51cd-47fd-b74a-536176d147bc,blue_wins,9,0,0,0,3,-3,test,670
+10,07d8146c-2949-46eb-8bc0-5f4d432fbf67,gold_wins,7,0,0,2,0,2,test,670

@@ -1,0 +1,70 @@
+=== after game 1 (max_moves_reached) ===
+- Avoid moving the same piece repeatedly in a loop without capturing; it invites predictable counterplay.  
+- Prioritize capturing early with higher-movement pieces (Diamond or Triangle) instead of wasting turns on low-impact Circle moves.  
+- Don’t overcommit to a single area; spread out to create more opportunities for captures and avoid being cornered.  
+- Watch for opponent’s Triangle jumps—they can disrupt your plans and capture your pieces if not blocked.  
+- Don’t let the opponent control key nodes via repeated Circle maneuvers; disrupt their positioning with aggressive piece placement.
+
+=== after game 2 (gold_wins) ===
+- Prioritize aggressive captures with high-movement pieces (Diamond/Triangle) early to reduce opponent pieces faster.  
+- Avoid letting opponent’s Triangle jumps go unchallenged—block or counter them immediately.  
+- Don’t overuse the same piece in a single area; rotate pieces to maintain positional flexibility.  
+- Stay aware of edge removals—they can isolate pieces and reduce your future options.  
+- Don’t let one piece become the sole focus; distribute movement to maximize capture opportunities.
+
+=== after game 3 (gold_wins) ===
+- Prioritize early captures using high-movement pieces (Diamond/Triangle) to build momentum and reduce opponent options.  
+- Always anticipate and block opponent’s long-range jumps—especially Triangle leaps—before they land.  
+- Rotate piece usage to avoid overcommitting one type; keep flexibility by spreading movement across the board.  
+- Monitor edge removals carefully—they can cut off escape routes or isolate your pieces.  
+- Don’t let single pieces become overused—keep the board dynamic by varying movement and targets.
+
+=== after game 4 (blue_wins) ===
+- Never let opponent’s pieces land on your just-moved piece—anticipate captures and avoid exposing your moves.  
+- Avoid moving a piece into a position where it can be immediately captured by a return move; prioritize safety over aggression.  
+- Don’t overuse high-movement pieces early—mix in slower pieces to control territory and prevent rapid counterattacks.  
+- Watch for edge-disappearance patterns; they often isolate pieces and should influence your next move.  
+- Always consider your opponent’s potential reaction before moving—especially on key nodes or after captures.
+
+=== after game 5 (gold_wins) ===
+- Prioritize capturing opponent pieces early, especially with high-movement pieces, to reduce their options and force reactions.  
+- Always check for immediate counter-captures after your move—safety trumps aggressive captures.  
+- Balance mobility types: use leapers strategically to bypass blocks, but support them with slower pieces for control.  
+- Watch for edge removals—they isolate pieces and can create advantageous setups or traps.  
+- Anticipate opponent’s best possible response to your captures; force them into unproductive moves or exposed positions.
+
+=== after game 6 (gold_wins) ===
+- Prioritize capturing with high-movement pieces early to reduce opponent flexibility and force reactive moves.  
+- Always verify safety after a capture—opponent’s counter-captures can be devastating, especially with leapers.  
+- Use leapers to control long-range space, but anchor them with slower walkers to prevent being cornered.  
+- Monitor edge removals closely—they can fragment the graph and force inefficient piece placement.  
+- Force opponent into cycles or repetitive replies by creating unavoidable capture paths.
+
+=== after game 7 (blue_wins) ===
+- Prioritize capturing with high-movement pieces early to cripple opponent mobility and force reactive, less optimal moves.  
+- Always double-check safety after captures—opponent’s immediate counter-captures, especially by leapers, can erase your advantage.  
+- Don’t abandon pieces after a move without securing them; even “safe” moves can be captured if opponent sees an opportunity.  
+- Use slower pieces to hold positions and block key paths, especially when fast leapers are active on the board.  
+- Watch for edge removals—graph fragmentation can isolate your pieces and force inefficient or losing moves.
+
+=== after game 8 (blue_wins) ===
+- Prioritize capturing with high-movement pieces early, but always verify that your capture doesn’t immediately expose your piece to counter-capture, especially by leapers.  
+- Never move a piece into a position where it can be captured on the next turn—always consider the immediate opponent response after your move.  
+- Avoid redundant or self-canceling moves (e.g., moving a piece that’s immediately captured by a reactive leaper or diamond).  
+- Use slower-moving pieces to control key nodes or block opponent paths, especially when fast leapers are deployed.  
+- Monitor graph fragmentation—losing edges can isolate your pieces, so avoid moves that inadvertently disconnect your forces.
+
+=== after game 9 (gold_wins) ===
+- Prioritize capturing with high-movement pieces early, but always verify that your capture doesn’t leave your piece exposed to immediate counter-capture, especially by leapers.  
+- Never move a piece into a position where it can be captured on the next turn—always predict and block potential opponent responses.  
+- Use triangle leapers aggressively to disrupt and capture, but maintain awareness of their range and potential to reposition your own pieces.  
+- Don’t sacrifice pieces on disconnected or isolated nodes; preserve mobility and avoid moves that fragment your own graph.  
+- Coordinate piece usage: deploy slower pieces to control key nodes and block enemy paths while leapers and diamonds make decisive captures.
+
+=== after game 10 (blue_wins) ===
+- Always check if your capture move leaves your piece vulnerable to immediate opponent capture—especially from leapers or fast-movers.  
+- Prioritize capturing enemy pieces with your most mobile pieces (Diamonds and Triangles) early, but not at the cost of exposing your own forces.  
+- Don’t overcommit your leapers (Triangles) to risky captures unless you can safely reposition or block the opponent’s response.  
+- Avoid moving pieces into positions where they become easy targets for opponent counter-moves—maintain tactical flexibility.  
+- Preserve mobility and connectivity; don’t sacrifice pieces on isolated or disconnected nodes unless forced by a clear advantage.
+

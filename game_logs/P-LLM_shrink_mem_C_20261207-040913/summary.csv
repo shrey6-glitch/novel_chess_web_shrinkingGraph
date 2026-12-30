@@ -1,0 +1,6 @@
+participant_id,timestamp,subject_strategy
+LLM_shrink_mem_C_20261207-040913,2026-12-07T10:10:55Z,"- Never move a piece into a node already occupied by an opponent’s piece unless you’re certain it’s a controlled capture—especially when down in count.  
+- Avoid leaving your last piece exposed to direct line-of-sight captures; prioritize escape routes even if it means sacrificing a short-term gain.  
+- Don’t rush to eliminate opponent pieces if your own mobility is compromised—preserve piece safety over aggressive captures.  
+- Use your Triangle’s leap to threaten key nodes or force opponent into unfavorable positions, but always ensure you can retreat or reposition.  
+- Track edge removals closely—disconnecting your remaining piece from safe zones is often fatal, so avoid moves that remove critical connections."

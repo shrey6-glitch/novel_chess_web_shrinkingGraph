@@ -1,0 +1,70 @@
+=== after game 1 (blue_wins) ===
+- Avoid moving pieces into positions where they can be immediately captured by opponent’s direct-attack pieces (especially Diamonds).  
+- Don’t let opponent’s faster-moving pieces (like Diamonds or Triangles) corner or trap your pieces through sequential captures.  
+- Prioritize piece safety over aggressive captures early on, especially when your force is equal or outnumbered.  
+- Use long-range leapers (Triangles) strategically to break up opponent’s formations or displace key pieces, not just for capture.  
+- Keep your Circle pieces mobile and use them for tactical repositioning, not just short-range capture.
+
+=== after game 2 (blue_wins) ===
+- Always assess immediate capture risks before moving—especially with low piece counts.  
+- Don’t overcommit leapers (Triangles) into contested areas without backup; they’re vulnerable to multi-step captures.  
+- Prioritize preserving your most flexible pieces (Circles) for repositioning and escape, not just early aggression.  
+- Avoid letting opponent’s fast-movers (Diamonds) establish adjacent control without blocking or disrupting them.  
+- Use the graph’s structure to your advantage: position pieces to control key hubs or choke points before engaging.
+
+=== after game 3 (gold_wins) ===
+- Prioritize capturing opponent pieces early while they’re still clustered, especially before they spread out.  
+- Don’t rush leapers (Triangles) into contested zones; conserve them for breakthroughs or flanking maneuvers.  
+- Use Diamonds to control key nodes and block opponent movement—especially when they’re close to capturing.  
+- Keep Circles mobile and reserved for repositioning or escaping threats, not as early attackers.  
+- Let the graph’s connectivity guide your moves—secure hubs or chokepoints to control flow before engaging.
+
+=== after game 4 (blue_wins) ===
+- Prioritize aggressive captures early with Diamonds to break up opponent clusters before they consolidate.  
+- Avoid moving leapers (Triangles) into direct confrontation unless flanking or creating a forced capture opportunity.  
+- Don’t overcommit to long-range captures if your opponent can intercept—keep movement options open.  
+- Use Diamonds to block key paths or hold strategic nodes to force opponent moves into disadvantageous positions.  
+- Reserve Circles for mobility and retreats, not early offense—let them support control or escape, not front-line capture.
+
+=== after game 5 (gold_wins) ===
+- Prioritize early aggressive captures with Diamonds to disrupt opponent cohesion and limit their options.  
+- Use Triangles cautiously—save leaping moves for flanking or forced captures, not direct duels.  
+- Don’t overcommit to long-range captures if the opponent can intercept; maintain flexibility.  
+- Block key nodes with Diamonds to force opponent moves into traps or disadvantageous positions.  
+- Circles are best used for mobility and retreats, not early offense—reserve for support or escape.
+
+=== after game 6 (gold_wins) ===
+- Aggressive early Diamond captures are highly effective—prioritize them to break opponent formation and control key zones.  
+- Don’t let opponent Triangles escape unchallenged—respond immediately with nearby pieces to prevent them from setting up long-range threats.  
+- Maintain piece flexibility: avoid overextending Diamonds into isolated positions where opponent can counter-capture or block.  
+- Use Circles for tactical retreats and flanking, especially when setting up ambushes or containing opponent movement.  
+- Keep high-value moves (like Triangles) for surprise or critical forks, not as direct attackers—preserve them for momentum shifts.
+
+=== after game 7 (blue_wins) ===
+- Prioritize capturing opponent pieces early, but avoid overcommitting Diamonds into vulnerable positions where they can be easily countered.  
+- Don’t let opponent Triangles go unchallenged—respond swiftly with nearby pieces to prevent them from controlling long-range jumps.  
+- Use Circles for flexible repositioning and flanking, especially to set up ambushes or contain opponent movement after captures.  
+- Avoid leaving your own pieces exposed after a capture; don’t overextend to capture if it leaves you isolated or vulnerable.  
+- Reserve Triangles for surprise plays or forks, not as direct attackers—save them to shift momentum or exploit opponent mistakes.
+
+=== after game 8 (gold_wins) ===
+- Prioritize capturing opponent pieces early, but always assess if the capture leaves you vulnerable—don’t overextend.  
+- Use Triangles as tactical disruptors, not direct attackers—reserve them for forks or when your opponent’s pieces are exposed.  
+- Circles are best for controlled positioning and flanking; use them to pressure key areas or set up future captures.  
+- Don’t let opponent Triangles go unchallenged—respond immediately with a nearby piece to neutralize their range.  
+- Avoid consecutive moves that overcommit your pieces; balance aggression with positional safety to avoid cascading losses.
+
+=== after game 9 (blue_wins) ===
+- Prioritize securing safe captures early, avoiding immediate trades that leave you vulnerable.  
+- Use Triangles strategically to disrupt opponent formations, not just for direct capture.  
+- Circles are best for maintaining positional pressure and setting up future captures, not just maneuvering.  
+- Respond immediately to opponent Triangles or risky captures to prevent cascading losses.  
+- Avoid overcommitting pieces in succession—balance aggression with positional safety to avoid being overwhelmed.
+
+=== after game 10 (max_moves_reached) ===
+- Prioritize early captures with Triangles to unsettle opponent positioning and gain momentum.  
+- Use Circles to control key nodes and create loops or chokepoints, not just to move around.  
+- Avoid letting opponent pieces repeatedly capture your moving pieces—intercept or block incoming threats.  
+- Don’t overuse the same piece type in sequence; mix Triangle, Diamond, and Circle usage to maintain flexibility.  
+- Watch for opponent’s traps—especially when they respond to your capture with a leap or capture into your path.
+

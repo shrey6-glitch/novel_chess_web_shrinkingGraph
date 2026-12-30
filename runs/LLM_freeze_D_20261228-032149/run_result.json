@@ -1,0 +1,15 @@
+{
+  "run_id": "LLM_freeze_D_20261228-032149",
+  "criterion_met": false,
+  "games_to_criterion": null,
+  "train_games": 20,
+  "train_window": 5,
+  "train_final_window_margin": 2,
+  "train_mean_margin": 0.0,
+  "train_wins": 10,
+  "test_wins": 2,
+  "test_games": 10,
+  "test_mean_margin": -1.3,
+  "notes_file": null,
+  "frozen_notes": "- Prioritize early Triangle leaps to create immediate pressure and disrupt opponent positioning.  \n- Use Circles strategically for blocking and safe mobility, not just for capture attempts.  \n- Don\u2019t overcommit Diamonds to long-range moves; reserve them for decisive captures.  \n- After each capture, immediately assess and capitalize on weakened opponent positions.  \n- Mix piece types and movement patterns to avoid predictability and keep opponent guessing."
+}

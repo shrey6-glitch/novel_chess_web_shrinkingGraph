@@ -1,0 +1,70 @@
+=== after game 1 (gold_wins) ===
+- Prioritize capturing high-value pieces early to reduce opponent’s options.  
+- Be wary of opponent’s triangle moves—they can jump over your pieces and reposition effectively.  
+- Avoid leaving your pieces in vulnerable positions after captures; secure your lines.  
+- Try to control key nodes or chokepoints to limit opponent mobility.  
+- Don’t overcommit to long moves—sometimes small, safe advances set up better captures.
+
+=== after game 2 (gold_wins) ===
+- Prioritize capturing opponent pieces early to disrupt their strategy and reduce their options.  
+- Don’t leave captured nodes undefended—secure the area after a capture to prevent counterplay.  
+- Be cautious of opponent’s leap moves (triangle)—they can bypass your pieces and reset positions.  
+- Control central or high-connectivity nodes to limit enemy mobility and create capture opportunities.  
+- Avoid overextending with long moves—safe, incremental advances often lead to better captures.
+
+=== after game 3 (blue_wins) ===
+- Prioritize immediate captures over positional control—aggression early reduces opponent options.  
+- Never leave captured nodes undefended; secure them with follow-up moves to prevent recapture.  
+- Avoid exposing your pieces to opponent’s leap moves (triangle) by keeping them near defended zones.  
+- Don’t overextend with long moves—prefer short, safe advances that maintain mobility.  
+- Always watch for opponent’s capture responses; anticipate and block their planned capture paths.
+
+=== after game 4 (blue_wins) ===
+- Prioritize immediate captures but avoid overextending—balance aggression with mobility.  
+- Never leave captured nodes undefended; always secure them with follow-up moves.  
+- Watch for opponent’s leap moves (Triangle) and avoid positioning pieces in vulnerable jump paths.  
+- Don’t let opponent’s captures target your own recent moves—block or reroute before they land.  
+- Avoid exposing pieces to repeated capture threats—keep them in controlled, defended zones.
+
+=== after game 5 (blue_wins) ===
+- Prioritize capturing opponent pieces early, but always verify your move isn’t immediately followed by a counter-capture.  
+- Never let your last move expose a piece to an opponent’s leap or capture—secure your position before committing.  
+- Avoid moving pieces to nodes that are immediately reachable by opponent’s Triangle leaps; block or reroute preemptively.  
+- Use Circle pieces to control territory and block enemy movement, especially behind your Triangle’s jumps.  
+- Don’t overextend with Triangle leaps into unguarded zones—save them for decisive captures, not exploration.
+
+=== after game 6 (gold_wins) ===
+- Prioritize capturing high-value targets early, but always double-check for immediate counter-captures—especially after leaps or long moves.  
+- Always secure your piece’s position after a capture; don’t leave it vulnerable to enemy leaps or immediate counterattacks.  
+- Use Triangle leaps conservatively—reserve them for situations where they land on or near opponent pieces, not for unguarded exploration.  
+- Position Circle pieces to block key node access points, especially behind Triangle jump zones, to prevent enemy escapes or counter-leaps.  
+- Avoid moving pieces into nodes that are one step away from opponent Triangle leaps unless you have a guaranteed capture or block in place.
+
+=== after game 7 (blue_wins) ===
+- Always anticipate and block enemy Triangle leaps before they land—don’t just react after they move.
+- Avoid leaving captured pieces vulnerable by moving them immediately into secure zones, not into open spaces.
+- Use Circle pieces as sacrificial blockers only when necessary—save them for key chokepoints or to delay enemy advances.
+- Double-check your long-range moves (especially Diamond moves) for immediate counter-captures from adjacent or leap-attacking pieces.
+- Reserve Triangle leaps for decisive captures or traps; don’t use them for exploratory moves unless you’ve secured the landing position.
+
+=== after game 8 (blue_wins) ===
+- Prioritize securing your landing zones after long moves (especially Diamonds) to avoid immediate capture traps.  
+- Don’t let enemy Triangles land on your key pieces—anticipate and block their paths with your own pieces or force them to misplace.  
+- Avoid unnecessary long moves that expose your pieces to capture; prioritize positional safety over aggressive captures.  
+- Don’t chase after opponent’s captures immediately—instead, consolidate or reposition to block future threats.  
+- Reserve your Triangle for high-impact, well-prepared captures; avoid using it for risky or exploratory leaps.
+
+=== after game 9 (gold_wins) ===
+- Prioritize controlling key nodes after long moves to prevent immediate counter-captures.  
+- Use Triangles strategically for decisive leaps only—avoid using them in uncertain or exposed situations.  
+- Don’t rush to chase opponent captures; instead, secure your position and block future threats.  
+- Avoid exposing high-value pieces with unnecessary long-distance moves; favor safety over speed.  
+- Anticipate enemy Triangle paths and block them proactively with your own pieces or repositioning.
+
+=== after game 10 (blue_wins) ===
+- Prioritize piece safety over aggressive captures—don’t expose key pieces to immediate counterplay.
+- Use Triangles only when leap paths are clear and safe, avoiding risky jumps near opponent pieces.
+- Block opponent’s potential capture paths before they activate, especially around high-value nodes.
+- Avoid moving pieces into contested nodes without securing them first—don’t let the opponent capture your move.
+- Don’t rush to chase captures; instead, focus on long-term control and positioning to prevent forced losses.
+

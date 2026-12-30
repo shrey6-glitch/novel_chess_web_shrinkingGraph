@@ -1,0 +1,11 @@
+event_type,timestamp,game_id,session_id,move_number,player,piece_shape,from_node,to_node,capture,pieces_remaining_gold,pieces_remaining_blue,outcome,rule_K,rule_N,rule_n_nodes,rule_piece_types
+touch,2026-11-10T19:03:51Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,0,blue,Triangle,13,,,6,6,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+touch,2026-11-10T19:03:52Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,0,gold,Diamond,32,,,6,6,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:03:54Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,1,gold,Diamond,32,13,Triangle,6,5,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:03:54Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,2,blue,Diamond,0,24,Circle,5,5,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+touch,2026-11-10T19:03:58Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,2,gold,Triangle,3,,,5,5,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:04:00Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,3,gold,Triangle,3,25,Circle,5,4,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:04:00Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,4,blue,Diamond,24,25,Triangle,4,4,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+touch,2026-11-10T19:04:05Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,4,gold,Circle,29,,,4,4,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:04:07Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,5,gold,Circle,29,49,none,4,4,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"
+move,2026-11-10T19:04:07Z,ccf32635-1b44-4826-a5e3-fafb0005b6dc,CDDD4851,6,blue,Diamond,14,26,Diamond,3,4,,3,6,50,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4"

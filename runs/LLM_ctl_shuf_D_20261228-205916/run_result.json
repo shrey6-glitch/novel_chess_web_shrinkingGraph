@@ -1,0 +1,15 @@
+{
+  "run_id": "LLM_ctl_shuf_D_20261228-205916",
+  "criterion_met": false,
+  "games_to_criterion": null,
+  "train_games": 0,
+  "train_window": 5,
+  "train_final_window_margin": null,
+  "train_mean_margin": null,
+  "train_wins": 0,
+  "test_wins": 2,
+  "test_games": 10,
+  "test_mean_margin": -0.6,
+  "notes_file": "runs/LLM_freeze_A_20261227-143646/frozen_notes.txt",
+  "frozen_notes": "- Use Triangle pieces aggressively for repositioning and forcing opponent reactions\u2014especially to disrupt their piece coordination early.  \n- Prioritize preserving Diamonds for late-game breakthroughs; avoid overcommitting them to early captures or traps.  \n- Always plan moves that force opponent responses, especially against Diamonds, to avoid direct capture traps or unnecessary losses.  \n- Control key central or high-traffic nodes early to limit opponent mobility and create advantageous capture opportunities.  \n- Avoid letting opponent pieces capture your own in direct retaliation\u2014always set up moves that force them into defensive or disadvantageous positions."
+}

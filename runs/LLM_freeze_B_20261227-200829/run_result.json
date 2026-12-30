@@ -1,0 +1,15 @@
+{
+  "run_id": "LLM_freeze_B_20261227-200829",
+  "criterion_met": true,
+  "games_to_criterion": 5,
+  "train_games": 5,
+  "train_window": 5,
+  "train_final_window_margin": 8,
+  "train_mean_margin": 1.6,
+  "train_wins": 3,
+  "test_wins": 3,
+  "test_games": 10,
+  "test_mean_margin": -0.3,
+  "notes_file": null,
+  "frozen_notes": "- Prioritize capturing opponent\u2019s Circle pieces early\u2014they\u2019re least mobile and often key to survival.  \n- Avoid trading high-mobility pieces (Diamonds) for low-mobility ones unless it forces a positional win.  \n- Don\u2019t let opponent\u2019s pieces linger in central or connected areas\u2014always pressure and cut escape routes.  \n- Balance capturing with path disruption: sometimes no capture is necessary if it removes key edges or isolates pieces.  \n- Don\u2019t overuse or delay high-mobility pieces; use them to control key zones and set up multiple capture threats."
+}

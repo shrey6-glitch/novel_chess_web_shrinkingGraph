@@ -1,0 +1,12 @@
+event_type,timestamp,game_id,session_id,move_number,player,piece_shape,from_node,to_node,capture,pieces_remaining_gold,pieces_remaining_blue,outcome,rule_K,rule_N,rule_n_nodes,rule_piece_types,margin
+move,2026-12-07T00:17:34Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,1,gold,Triangle,25,13,Diamond,6,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-07T00:17:34Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,2,blue,Diamond,5,13,Triangle,5,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-07T00:18:06Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,3,gold,Diamond,31,37,Circle,5,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-07T00:18:06Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,4,blue,Diamond,13,6,Circle,4,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-07T00:18:36Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,5,gold,Diamond,37,19,Circle,4,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-07T00:18:36Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,6,blue,Triangle,36,27,Circle,3,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-07T00:19:06Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,7,gold,Diamond,19,6,Diamond,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-07T00:19:06Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,8,blue,Circle,4,18,none,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-07T00:19:36Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,9,gold,Diamond,15,27,Triangle,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-07T00:19:36Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,10,blue,Circle,18,5,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-07T00:20:05Z,e0e75aeb-c2b6-48c1-8709-9dd7f33e539c,LLM_shrink_nomem_C_20261206-190727,11,gold,Diamond,27,5,Circle,3,0,gold_wins,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",3

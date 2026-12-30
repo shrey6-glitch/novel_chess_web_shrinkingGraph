@@ -1,0 +1,14 @@
+event_type,timestamp,game_id,session_id,move_number,player,piece_shape,from_node,to_node,capture,pieces_remaining_gold,pieces_remaining_blue,outcome,rule_K,rule_N,rule_n_nodes,rule_piece_types,margin
+move,2026-12-28T18:52:29Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,1,gold,Triangle,10,0,Diamond,6,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:52:29Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,2,blue,Diamond,22,14,Circle,5,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-28T18:52:59Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,3,gold,Diamond,34,33,Circle,5,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:52:59Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,4,blue,Diamond,14,32,Circle,4,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-28T18:53:24Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,5,gold,Diamond,33,30,Circle,4,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:53:24Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,6,blue,Diamond,32,17,Circle,3,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-28T18:53:49Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,7,gold,Diamond,2,17,Diamond,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:53:49Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,8,blue,Circle,31,27,none,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:55:01Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,9,gold,Triangle,0,24,none,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:55:01Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,10,blue,Circle,27,31,none,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-28T18:55:45Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,11,gold,Diamond,30,31,Circle,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-28T18:55:45Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,12,blue,Triangle,36,3,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-28T18:56:18Z,df16cd6f-bc2c-42eb-b61f-1ef281b87f06,LLM_ctl_nonotes_A_20261228-123957,13,gold,Diamond,17,3,Triangle,3,0,gold_wins,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",3

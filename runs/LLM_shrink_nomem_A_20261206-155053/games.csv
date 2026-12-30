@@ -1,0 +1,6 @@
+game,game_id,outcome,moves,illegal_attempts,fallback_moves,gold_left,blue_left,margin
+1,1199d2f0-2fe5-44be-901e-c12bae4b40a5,blue_wins,7,0,0,0,1,-1
+2,751dad52-9943-4f76-9887-713df70efd34,gold_wins,7,0,0,2,0,2
+3,04995500-1c63-4cd9-b9e4-5a6095566745,blue_wins,6,0,0,0,3,-3
+4,dd390121-41c7-4cdb-bc06-350120a20a8b,blue_wins,9,0,0,0,2,-2
+5,a36c2f6a-a1ae-4226-8868-21f46499b18d,blue_wins,6,0,0,0,3,-3

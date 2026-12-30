@@ -1,0 +1,5 @@
+dir,criterion_met,games_to_criterion,train_games,train_final_window_margin,train_mean_margin,train_wins,test_wins,test_games,test_mean_margin
+runs/LLM_freeze_A_20261227-143646,True,20,20,7,-0.45,7,2,10,-1.2
+runs/LLM_freeze_B_20261227-200829,True,5,5,8,1.6,3,3,10,-0.3
+runs/LLM_freeze_C_20261227-233630,False,,20,-1,-0.05,10,5,10,0.5
+runs/LLM_freeze_D_20261228-032149,False,,20,2,0.0,10,2,10,-1.3

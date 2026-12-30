@@ -1,0 +1,16 @@
+event_type,timestamp,game_id,session_id,move_number,player,piece_shape,from_node,to_node,capture,pieces_remaining_gold,pieces_remaining_blue,outcome,rule_K,rule_N,rule_n_nodes,rule_piece_types,margin
+move,2026-12-27T22:51:44Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,1,gold,Triangle,23,20,Triangle,6,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-27T22:51:44Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,2,blue,Diamond,18,37,Circle,5,5,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-27T22:52:42Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,3,gold,Diamond,26,37,Diamond,5,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-27T22:52:42Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,4,blue,Circle,10,19,Circle,4,4,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-27T22:53:21Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,5,gold,Diamond,32,12,Circle,4,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-27T22:53:21Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,6,blue,Diamond,33,37,Diamond,3,3,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",0
+move,2026-12-27T22:54:02Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,7,gold,Triangle,20,37,Diamond,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-27T22:54:02Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,8,blue,Circle,25,22,none,3,2,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",1
+move,2026-12-27T22:54:38Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,9,gold,Diamond,12,19,Circle,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T22:54:38Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,10,blue,Circle,22,29,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T23:02:16Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,11,gold,Circle,1,33,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T23:02:16Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,12,blue,Circle,29,9,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T23:08:04Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,13,gold,Triangle,37,35,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T23:08:04Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,14,blue,Circle,9,20,none,3,1,,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",2
+move,2026-12-27T23:10:34Z,a38b8d3d-b330-417a-b970-4043c29ff529,LLM_freeze_A_20261227-143646,15,gold,Triangle,35,20,Circle,3,0,gold_wins,3,6,38,"Circle=walk/1,Diamond=walk/5,Triangle=hop/4",3

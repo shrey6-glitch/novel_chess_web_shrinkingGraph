@@ -1,0 +1,6 @@
+participant_id,timestamp,subject_strategy
+LLM_shrink_mem_D_20261207-051056,2026-12-07T11:08:11Z,"- Prioritize piece safety over aggressive captures—don’t expose key pieces to immediate counterplay.
+- Use Triangles only when leap paths are clear and safe, avoiding risky jumps near opponent pieces.
+- Block opponent’s potential capture paths before they activate, especially around high-value nodes.
+- Avoid moving pieces into contested nodes without securing them first—don’t let the opponent capture your move.
+- Don’t rush to chase captures; instead, focus on long-term control and positioning to prevent forced losses."

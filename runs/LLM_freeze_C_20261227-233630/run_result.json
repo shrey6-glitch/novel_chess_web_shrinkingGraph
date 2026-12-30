@@ -1,0 +1,15 @@
+{
+  "run_id": "LLM_freeze_C_20261227-233630",
+  "criterion_met": false,
+  "games_to_criterion": null,
+  "train_games": 20,
+  "train_window": 5,
+  "train_final_window_margin": -1,
+  "train_mean_margin": -0.05,
+  "train_wins": 10,
+  "test_wins": 5,
+  "test_games": 10,
+  "test_mean_margin": 0.5,
+  "notes_file": null,
+  "frozen_notes": "- Prioritize capturing opponent pieces early, especially when they\u2019re isolated or vulnerable to follow-up attacks.  \n- Use Triangle pieces for long-range disruption or escape routes\u2014reserve them for impactful plays, not just capture attempts.  \n- Always verify safety after a capture\u2014opponent pieces can retaliate quickly with coordinated moves.  \n- Avoid non-capturing moves unless they reposition for a strategic advantage; every move should have a purpose.  \n- Diversify piece positioning to prevent mass encirclement; spread out to reduce vulnerability to coordinated counterattacks."
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "LLM_ctl_nonotes_A_20261228-123957",
+  "criterion_met": false,
+  "games_to_criterion": null,
+  "train_games": 0,
+  "train_window": 5,
+  "train_final_window_margin": null,
+  "train_mean_margin": null,
+  "train_wins": 0,
+  "test_wins": 5,
+  "test_games": 10,
+  "test_mean_margin": 0.6,
+  "notes_file": null,
+  "frozen_notes": ""
+}

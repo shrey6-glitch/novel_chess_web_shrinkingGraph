@@ -1,0 +1,35 @@
+=== after game 1 (gold_wins) ===
+- Prioritize capturing opponent pieces early using high-mobility pieces like Triangle to gain tempo.  
+- Avoid letting opponent’s Circle pieces settle in central or connected nodes; disrupt their mobility.  
+- Don’t overcommit to loops or repetitive moves—keep your pieces active and threatening.  
+- Use Triangle’s leap to reset position and create distance, avoiding stalemates or forced exchanges.  
+- Don’t neglect supporting your captures with follow-up moves to consolidate gains.
+
+=== after game 2 (max_moves_reached) ===
+- Prioritize capturing early with high-mobility pieces (Triangle) to set tempo and force opponent into reactive positions.  
+- Avoid letting opponent’s low-mobility pieces (Circle) establish safe, connected positions—disrupt their paths early.  
+- Don’t fall into repetitive loops: keep pieces active and constantly threaten captures or repositioning.  
+- Use Triangle’s leap strategically to reset position and create distance, but don’t overuse it without purpose.  
+- Don’t ignore follow-up moves after captures—consolidate gains to prevent opponent from regrouping.
+
+=== after game 3 (gold_wins) ===
+- Prioritize using high-mobility pieces (like Triangle) early to control tempo and force opponent into reactive, low-positioning moves.  
+- Actively disrupt opponent’s low-mobility pieces (Circle) by cutting off key paths or capturing them before they solidify positions.  
+- Keep all pieces active and threatening—avoid letting any piece sit idle or enter repetitive, non-progressive loops.  
+- Use Triangle’s leap not just to capture, but to reposition and reset the board, creating new threats or escape routes.  
+- Always follow up captures with consolidation moves—don’t just capture, but prevent opponent from regrouping or counter-attacking.
+
+=== after game 4 (gold_wins) ===
+- Prioritize capturing low-mobility pieces (Circle) early to reduce opponent’s options and force them into reactive plays.  
+- Don’t hesitate to sacrifice or trade pieces if it sets up a cascading advantage—consolidation trumps short-term gains.  
+- Use high-mobility pieces (Diamond) to control central nodes and create pressure on opponent’s remaining pieces.  
+- Don’t overcommit to non-capturing moves; every move should either threaten capture or disrupt opponent’s positioning.  
+- Leave no “safe zones” for opponent’s pieces—constant pressure and path-cutting are key to winning quickly.
+
+=== after game 5 (blue_wins) ===
+- Prioritize capturing opponent’s Circle pieces early—they’re least mobile and often key to survival.  
+- Avoid trading high-mobility pieces (Diamonds) for low-mobility ones unless it forces a positional win.  
+- Don’t let opponent’s pieces linger in central or connected areas—always pressure and cut escape routes.  
+- Balance capturing with path disruption: sometimes no capture is necessary if it removes key edges or isolates pieces.  
+- Don’t overuse or delay high-mobility pieces; use them to control key zones and set up multiple capture threats.
+

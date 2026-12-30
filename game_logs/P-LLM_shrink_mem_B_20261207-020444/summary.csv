@@ -1,0 +1,6 @@
+participant_id,timestamp,subject_strategy
+LLM_shrink_mem_B_20261207-020444,2026-12-07T09:09:12Z,"- Always check if your capture move leaves your piece vulnerable to immediate opponent capture—especially from leapers or fast-movers.  
+- Prioritize capturing enemy pieces with your most mobile pieces (Diamonds and Triangles) early, but not at the cost of exposing your own forces.  
+- Don’t overcommit your leapers (Triangles) to risky captures unless you can safely reposition or block the opponent’s response.  
+- Avoid moving pieces into positions where they become easy targets for opponent counter-moves—maintain tactical flexibility.  
+- Preserve mobility and connectivity; don’t sacrifice pieces on isolated or disconnected nodes unless forced by a clear advantage."
